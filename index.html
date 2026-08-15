@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>노래 재생</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;font-family:Arial,sans-serif}
+  button{padding:18px 30px;border:0;border-radius:14px;font-size:20px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<button id="play">▶ 노래 재생</button>
+<audio id="song" src="audio.wav" preload="auto"></audio>
+<script>
+const song=document.getElementById("song");
+document.getElementById("play").onclick=async()=>{
+  song.currentTime=0;
+  await song.play();
+};
+</script>
+</body>
+</html>
